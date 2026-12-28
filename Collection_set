@@ -1,0 +1,118 @@
+JAVA SET METHODS – SIMPLE NOTES
+================================
+
+Java has three important Set implementations:
+
+1. HashSet
+   - Stores unique elements.
+   - Does not maintain insertion order.
+
+2. LinkedHashSet
+   - Stores unique elements.
+   - Maintains insertion order.
+
+3. TreeSet
+   - Stores unique elements.
+   - Stores elements in sorted order (ascending by default).
+
+
+COMMON METHODS (HashSet, LinkedHashSet, TreeSet)
+------------------------------------------------
+
+Method                  Meaning
+
+add(element)            Adds an element to the Set.
+                        Duplicate elements are ignored.
+
+remove(element)         Removes the specified element.
+
+contains(element)       Checks whether the element exists.
+                        Returns true or false.
+
+size()                  Returns the number of elements.
+
+isEmpty()               Checks whether the Set has no elements.
+                        Returns true if empty; otherwise false.
+
+clear()                 Removes all elements from the Set.
+
+addAll(collection)      Adds all elements from another collection.
+                        Duplicate elements are ignored.
+
+retainAll(collection)   Keeps only the elements common to both collections.
+
+removeAll(collection)   Removes from this Set all elements that are also
+                        present in the given collection.
+
+iterator()              Returns an Iterator to visit elements one by one.
+
+forEach(action)         Performs an action for each element.
+                        Example:
+                        set.forEach(n -> System.out.println(n));
+
+
+TREESET-SPECIFIC METHODS
+------------------------
+
+Method                  Meaning
+
+first()                 Returns the smallest element.
+
+last()                  Returns the largest element.
+
+higher(element)         Returns the smallest element strictly greater
+                        than the given element.
+
+lower(element)          Returns the largest element strictly smaller
+                        than the given element.
+
+ceiling(element)        Returns the smallest element greater than or
+                        equal to the given element.
+
+floor(element)          Returns the largest element less than or
+                        equal to the given element.
+
+headSet(element)        Returns elements smaller than the given element
+                        (exclusive by default).
+
+tailSet(element)        Returns elements greater than or equal to the
+                        given element (inclusive by default).
+
+subSet(from, to)        Returns elements from the starting value
+                        (inclusive) up to the ending value (exclusive)
+                        by default.
+
+pollFirst()             Removes and returns the smallest element.
+
+descendingSet()         Returns a reverse-order view of the Set.
+
+comparator()            Returns the Comparator used for sorting.
+                        Returns null when natural ordering is used.
+
+
+LINKEDHASHSET METHODS (JAVA 21+)
+--------------------------------
+
+getFirst()              Returns the first element in insertion order.
+
+getLast()               Returns the last element in insertion order.
+
+
+IMPORTANT DIFFERENCES
+---------------------
+
+HashSet        -> No guaranteed order.
+LinkedHashSet  -> Maintains insertion order.
+TreeSet        -> Maintains sorted order.
+
+All three Sets:
+- Do not allow duplicate elements.
+- Support add(), remove(), contains(), size(), clear(), and other
+  common Collection methods.
+
+NOTE:
+- getFirst() and getLast() are available on LinkedHashSet in Java 21+
+  (and later).
+- TreeSet's first() and last() are available in earlier Java versions too.
+- TreeSet's headSet(), tailSet(), and subSet() have overloads that let
+  you choose wh
