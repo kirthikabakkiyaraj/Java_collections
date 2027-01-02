@@ -8,20 +8,33 @@
 // // 9 
 // // Sample output YES
 
-// import java.util.HashMap;
-// import java.util.Scanner;
+import java.util.ArrayList;
+import java.util.Scanner;
 
-// public class Problem14 {
-//     public static void main(String []args){
-//         Scanner sc = new Scanner(System.in);
-//         int n = sc.nextInt();
-//         int []arr = new int[n];
-//         for(int i=0;i<n;i++){
-//             arr[i] = sc.nextInt();
-//         }
-//         int target = sc.nextInt();
-//         HashMap<Integer> map = new HashMap<>();
-
-
-//     }
-// }
+public class Problem14 {
+    public static void main(String []args){
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        ArrayList<Integer> list = new ArrayList<>();
+        for(int i=0;i<n;i++){
+            int num = sc.nextInt();
+            list.add(num);
+        }
+        int target = sc.nextInt();
+        int count = 0;
+        for(int i=0;i<n-1;i++){
+           for(int j=i+1;j<n;j++){
+            if(i!=j){
+                int sum = list.get(i)+list.get(j);
+                if(sum == target){
+                    count++;
+                }     
+            }
+        }
+    }
+    if(count > 0)
+        System.out.println("Yes");
+    else
+        System.out.println("No");
+    }
+}
